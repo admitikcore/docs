@@ -17,6 +17,7 @@ leaves the rest alone.
 | `--enable-special-labels` | Enable labels that perform sensitive actions | false |
 | `--exclude-admission-self-namespace` | Exclude Admitik resources from admission evaluations | false |
 | `--excluded-admission-namespaces` | Comma-separated list of namespaces to be excluded from admission evaluations. Commonly used for 'kube-system' | - |
+| `--generation-prune-interval` | Interval between the passes that delete the objects a ClusterGenerationPolicy generated and no longer generates. Only the policies with 'pruneOrphans' enabled are affected. Zero disables the passes | 10m0s |
 | `--health-probe-bind-address` | The address the probe endpoint binds to. | :8081 |
 | `--kube-client-burst` | The burst capacity of communication between the controller and the API Server | 10 |
 | `--kube-client-qps` | The QPS rate of communication between controller and the API Server | 5 |

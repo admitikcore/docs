@@ -38,6 +38,9 @@ Generation writes it, because a `Namespace` wakes a policy that writes a `Networ
 policy will not, because it removes the object that triggered it: `object` and `trigger` would be
 the same thing. Cloning writes it, because the source and the copy are different objects.
 
+A generation policy with three objects writes three lines for one event, one per object, each with
+its own `object` and its own `trigger`.
+
 Lines may also carry `duration` and, for generated objects, `created`. They are informative and may
 be absent.
 
@@ -84,3 +87,16 @@ telemetry.LogDecision(logger, telemetry.DecisionLine{
 ```
 
 The logger is the root one: the function adds every field of the line.
+
+## Task lines
+
+Background tasks write their own line, with a `task` field and a `msg` that names the task.
+
+| `task` | Line | Fields | Written |
+|:--|:--|:--|:--|
+| `compliance` | `Compliance scan finished` | `policies`, `scanned`, `nonCompliant`, `errors`, `duration` | After each scan, at the info level |
+| `generation-prune` | `Generation prune finished` | `policies`, `deleted`, `duration` | After each pass, at the debug level |
+| `generation-prune` | `Generation policy reconciled` | `policy`, `wanted`, `existing`, `deleted`, `duration` | Once per policy in each pass, at the debug level |
+
+A pass that cannot work out what a policy wants ends with `Failed pruning the orphans of some
+generation policies` at the error level, naming the policy.

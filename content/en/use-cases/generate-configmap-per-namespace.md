@@ -35,18 +35,18 @@ spec:
       key: |
         !(object.metadata.name in ["kube-system", "kube-public", "kube-node-lease"])
       value: "true"
-  object:
-    definition:
-      engine: gotmpl
-      template: |
-        apiVersion: v1
-        kind: ConfigMap
-        metadata:
-          name: platform
-          namespace: {{ .object.metadata.name }}
-        data:
-          CLUSTER: "prod-eu-1"
-          LOG_ENDPOINT: "https://logs.internal/ingest"
+  objects:
+    - definition:
+        engine: gotmpl
+        template: |
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: platform
+            namespace: {{ .object.metadata.name }}
+          data:
+            CLUSTER: "prod-eu-1"
+            LOG_ENDPOINT: "https://logs.internal/ingest"
 ```
 
 ## Fixed values
@@ -73,19 +73,18 @@ spec:
         object.metadata.name
       value: "default"
 
-  object:
-    clone: {}
-    definition:
-      engine: plain
-      template: |
-        apiVersion: v1
-        kind: ConfigMap
-        metadata:
-          name: whatever-config-plain
-          namespace: "default"
-        data:
-          FIRST_SOURCE_ITEM_NAME: "fixed-value"
-          FIRST_SOURCE_ITEM_NAMESPACE: "fixed-value-other"
+  objects:
+    - definition:
+        engine: plain
+        template: |
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: whatever-config-plain
+            namespace: "default"
+          data:
+            FIRST_SOURCE_ITEM_NAME: "fixed-value"
+            FIRST_SOURCE_ITEM_NAMESPACE: "fixed-value-other"
 ```
 
 ## With a source and plain+cel
@@ -117,19 +116,18 @@ spec:
         object.metadata.name
       value: "default"
 
-  object:
-    clone: {}
-    definition:
-      engine: plain+cel
-      template: |
-        apiVersion: v1
-        kind: ConfigMap
-        metadata:
-          name: whatever-config
-          namespace: "{{cel: object.metadata.name }}"
-        data:
-          FIRST_SOURCE_ITEM_NAME: "{{cel: sources[0][0].metadata.name }}"
-          FIRST_SOURCE_ITEM_NAMESPACE: "{{cel: sources[0][0].metadata.namespace }}"
+  objects:
+    - definition:
+        engine: plain+cel
+        template: |
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: whatever-config
+            namespace: "{{cel: object.metadata.name }}"
+          data:
+            FIRST_SOURCE_ITEM_NAME: "{{cel: sources[0][0].metadata.name }}"
+            FIRST_SOURCE_ITEM_NAMESPACE: "{{cel: sources[0][0].metadata.namespace }}"
 ```
 
 ## Notes

@@ -28,7 +28,7 @@ theme = "docsy"
 
   # The version selector of the navbar reads this. Add one entry per published
   # version, newest first, and the same page path is kept when switching.
-  version_menu = "v1.11"
+  version_menu = "v1.12"
   version_menu_pagelinks = true
 
   [params.ui]
@@ -38,9 +38,13 @@ theme = "docsy"
 
 
   [[params.versions]]
-    version = "v1.11"
+    version = "v1.12"
     url = "https://admitik.dev/"
     githubbranch = "master"
+
+  [[params.versions]]
+    version = "v1.11"
+    url = "https://admitik.dev/1.11"
 
 [[menus.main]]
   name = ""

@@ -40,6 +40,15 @@ Gauge. Objects evaluated by the last compliance scan, by `policy`, `resource` an
 runs every `--compliance-scan-interval` and `0` disables it. It walks the objects that already exist
 and reports them against the validation policies.
 
+## `admitik_pruned_objects_total`
+
+Counter. Objects deleted by the prune of a generation policy, by `policy`. Only the leader publishes
+it.
+
+## `admitik_prune_seconds`
+
+Histogram. Time spent by one prune pass over one policy, by `policy`.
+
 ## Example
 
 ```promql
@@ -51,4 +60,7 @@ histogram_quantile(0.99, sum by (policy, le) (rate(admitik_evaluation_seconds_bu
 
 # Policies that failed to evaluate
 sum by (policy) (rate(admitik_decisions_total{result="failed"}[5m]))
+
+# Objects the prune removed in the last day
+sum by (policy) (increase(admitik_pruned_objects_total[1d]))
 ```
