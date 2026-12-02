@@ -6,7 +6,7 @@ description: Copy an object into another namespace or another resource. In progr
 ---
 
 {{% alert title="In progress" color="warning" %}}
-The field exists in the CRD and does nothing yet. Until it ships, use a
+There is no `ClusterClonePolicy` yet. Until it ships, use a
 [generation policy](/docs/policies/generation/) with a template that renders the copy.
 {{% /alert %}}
 
