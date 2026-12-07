@@ -15,11 +15,12 @@ metadata:
   name: require-team-label
 spec:
   failureAction: Enforce
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
-      operations: [CREATE, UPDATE]
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
+        operations: [CREATE, UPDATE]
   conditions:
     - name: has-team
       engine: cel

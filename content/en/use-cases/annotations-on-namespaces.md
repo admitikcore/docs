@@ -28,12 +28,13 @@ kind: ClusterMutationPolicy
 metadata:
   name: namespace-annotations-create
 spec:
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
-      operations:
-        - CREATE
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
+        operations:
+          - CREATE
 
   conditions:
     - name: ensure-annotations-missing
@@ -61,12 +62,13 @@ kind: ClusterMutationPolicy
 metadata:
   name: namespace-annotations-add
 spec:
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
-      operations:
-        - CREATE
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
+        operations:
+          - CREATE
 
   conditions:
     - name: ensure-annotations-exist
@@ -95,13 +97,14 @@ kind: ClusterMutationPolicy
 metadata:
   name: namespace-annotations-starlark
 spec:
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
-      operations:
-        - CREATE
-        - UPDATE
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
+        operations:
+          - CREATE
+          - UPDATE
 
   conditions:
     - name: first-condition

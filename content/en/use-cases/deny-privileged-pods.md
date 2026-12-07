@@ -24,11 +24,12 @@ metadata:
   name: deny-privileged-pods
 spec:
   failureAction: Enforce
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: pods
-      operations: [CREATE, UPDATE]
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: pods
+        operations: [CREATE, UPDATE]
   conditions:
     - name: not-privileged
       engine: cel

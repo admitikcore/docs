@@ -40,7 +40,7 @@ rules and not on fighting with the syntax.</p>
 
   <div class="cap-card cap-card--soon">
     <span class="cap-card__icon"><i class="fa-solid fa-broom"></i></span>
-    <h3>Cleanup <span class="cap-chip">Soon</span></h3>
+    <h3>Deletion <span class="cap-chip">Soon</span></h3>
     <p>Delete what a policy wrote. The objects that outlive their source are next.</p>
   </div>
 

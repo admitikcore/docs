@@ -15,11 +15,12 @@ metadata:
   name: add-team-owner
 spec:
   priority: 10
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
-      operations: [CREATE]
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
+        operations: [CREATE]
   patch:
     type: jsonmerge
     engine: plain

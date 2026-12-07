@@ -17,10 +17,11 @@ spec:
   overwriteExisting: true
   deletionPolicy: Delete
   pruneOrphans: true
-  watchedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
   conditions:
     - name: skip-system
       engine: cel
@@ -75,7 +76,7 @@ written for that event.
   difference.
 
 The policy stops generating an object when the resource that triggered it goes away, when the
-template renames it, or when its resource group leaves `watchedResources`.
+template renames it, or when its resource type leaves `triggers.resources`.
 
 The worker runs every `--generation-prune-interval`, `10m` by default, and `0` disables it. It deletes
 on its pass, so an object outlives its trigger for up to one interval. A generated object deleted by

@@ -25,10 +25,11 @@ metadata:
 spec:
   overwriteExisting: true
   deletionPolicy: Delete
-  watchedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
   conditions:
     - name: skip-system-namespaces
       engine: cel
@@ -61,10 +62,11 @@ metadata:
 spec:
   overwriteExisting: true
 
-  watchedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
 
   conditions:
     - name: first-condition
@@ -99,10 +101,11 @@ metadata:
 spec:
   overwriteExisting: true
 
-  watchedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
 
   sources:
     - group: ""

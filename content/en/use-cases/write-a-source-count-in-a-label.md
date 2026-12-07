@@ -23,12 +23,13 @@ kind: ClusterMutationPolicy
 metadata:
   name: namespace-configmaps-count
 spec:
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
-      operations:
-        - CREATE
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
+        operations:
+          - CREATE
 
   sources:
     - group: ""

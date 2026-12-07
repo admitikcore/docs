@@ -43,12 +43,13 @@ metadata:
   name: no-configmaps-in-default
 spec:
   failureAction: Enforce
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: configmaps
-      operations: [CREATE]
-      namespace: default
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: configmaps
+        operations: [CREATE]
+        namespace: default
   conditions:
     - name: always
       engine: plain

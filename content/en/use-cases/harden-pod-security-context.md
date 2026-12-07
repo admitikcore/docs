@@ -56,23 +56,24 @@ metadata:
   name: harden-pod-templates
 spec:
   priority: 10
-  interceptedResources:
-    - group: apps
-      version: v1
-      resource: deployments
-      operations: [CREATE, UPDATE]
-    - group: apps
-      version: v1
-      resource: statefulsets
-      operations: [CREATE, UPDATE]
-    - group: apps
-      version: v1
-      resource: daemonsets
-      operations: [CREATE, UPDATE]
-    - group: batch
-      version: v1
-      resource: jobs
-      operations: [CREATE, UPDATE]
+  triggers:
+    resources:
+      - group: apps
+        version: v1
+        resource: deployments
+        operations: [CREATE, UPDATE]
+      - group: apps
+        version: v1
+        resource: statefulsets
+        operations: [CREATE, UPDATE]
+      - group: apps
+        version: v1
+        resource: daemonsets
+        operations: [CREATE, UPDATE]
+      - group: batch
+        version: v1
+        resource: jobs
+        operations: [CREATE, UPDATE]
   patch:
     type: strategicmerge
     engine: starlark
@@ -108,11 +109,12 @@ metadata:
   name: harden-pods
 spec:
   priority: 20
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: pods
-      operations: [CREATE, UPDATE]
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: pods
+        operations: [CREATE, UPDATE]
   patch:
     type: strategicmerge
     engine: starlark
@@ -213,11 +215,12 @@ metadata:
   name: deny-risky-security-context
 spec:
   failureAction: Enforce
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: pods
-      operations: [CREATE, UPDATE]
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: pods
+        operations: [CREATE, UPDATE]
   conditions:
     - name: security-context
       engine: starlark
@@ -302,11 +305,12 @@ metadata:
   name: restricted-namespaces
 spec:
   failureAction: Permissive
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: pods
-      operations: [CREATE, UPDATE]
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: pods
+        operations: [CREATE, UPDATE]
   sources:
     - group: ""
       version: v1

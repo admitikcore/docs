@@ -71,22 +71,23 @@ spec:
 
   overwriteExisting: true
 
-  watchedResources:
-    - group: apps
-      version: v1
-      resource: deployments
-    - group: apps
-      version: v1
-      resource: daemonsets
-    - group: apps
-      version: v1
-      resource: statefulsets
-    - group: batch
-      version: v1
-      resource: cronjobs
-    - group: argoproj.io
-      version: v1alpha1
-      resource: rollouts
+  triggers:
+    resources:
+      - group: apps
+        version: v1
+        resource: deployments
+      - group: apps
+        version: v1
+        resource: daemonsets
+      - group: apps
+        version: v1
+        resource: statefulsets
+      - group: batch
+        version: v1
+        resource: cronjobs
+      - group: argoproj.io
+        version: v1alpha1
+        resource: rollouts
 
   sources: []
 
@@ -204,31 +205,32 @@ metadata:
 spec:
 
   # Resources to be intercepted before reaching the cluster
-  interceptedResources:
-    - group: apps
-      version: v1
-      resource: deployments
-      operations:
-        - CREATE
-        - UPDATE
-    - group: apps
-      version: v1
-      resource: daemonsets
-      operations:
-        - CREATE
-        - UPDATE
-    - group: apps
-      version: v1
-      resource: statefulsets
-      operations:
-        - CREATE
-        - UPDATE
-    - group: argoproj.io
-      version: v1alpha1
-      resource: rollouts
-      operations:
-        - CREATE
-        - UPDATE
+  triggers:
+    resources:
+      - group: apps
+        version: v1
+        resource: deployments
+        operations:
+          - CREATE
+          - UPDATE
+      - group: apps
+        version: v1
+        resource: daemonsets
+        operations:
+          - CREATE
+          - UPDATE
+      - group: apps
+        version: v1
+        resource: statefulsets
+        operations:
+          - CREATE
+          - UPDATE
+      - group: argoproj.io
+        version: v1alpha1
+        resource: rollouts
+        operations:
+          - CREATE
+          - UPDATE
 
   # Other resources to be retrieved for conditions templates.
   # They will be included under .sources scope in the template
@@ -303,13 +305,14 @@ metadata:
 spec:
 
   # Resources to be intercepted before reaching the cluster
-  interceptedResources:
-    - group: batch
-      version: v1
-      resource: cronjobs
-      operations:
-        - CREATE
-        - UPDATE
+  triggers:
+    resources:
+      - group: batch
+        version: v1
+        resource: cronjobs
+        operations:
+          - CREATE
+          - UPDATE
 
   # Other resources to be retrieved for conditions templates.
   # They will be included under .sources scope in the template
@@ -396,12 +399,13 @@ metadata:
 spec:
 
   # Resources to be intercepted before reaching the cluster
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: pods
-      operations:
-        - CREATE
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: pods
+        operations:
+          - CREATE
 
   # Other resources to be retrieved for conditions templates
   sources: []
@@ -509,5 +513,5 @@ spec:
   every capability dropped. Its resources default to `50m` of CPU and `50Mi` of memory, and the
   workload can change them with `admitik.policy.v1/loggingSidecarResources`.
 - The generation policy also watches `rollouts.argoproj.io`. Without Argo Rollouts installed that
-  watch retries forever and fills the log of the reflector. Drop it from `watchedResources` if you do
+  watch retries forever and fills the log of the reflector. Drop it from `triggers.resources` if you do
   not use it.

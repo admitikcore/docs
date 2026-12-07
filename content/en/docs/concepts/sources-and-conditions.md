@@ -33,7 +33,7 @@ sources:
       name:
         matchRegex:
           negative: true
-          expression: "^("{{cel: object.metadata.name }}")-.*$"
+          expression: '^({{cel: object.metadata.name }})-.*$'
       metadata:
         matchLabels:
           managed-by: custom-operator
@@ -43,8 +43,11 @@ sources:
 
 - `matchList` takes literal values or `{{cel: ...}}` placeholders resolved against the object that
   triggered the policy.
-- `matchRegex` takes `expression` and `negative`. Both are available for `namespace` and for `name`.
+- `matchRegex` takes `expression` and `negative`. `negative` is `false` when left out. Both are
+  available for `namespace` and for `name`.
 - `matchLabels` and `matchAnnotations` take exact key and value pairs.
+- The filters of a [trigger](/docs/concepts/trigger/#filters) use the same fields with plain values:
+  a trigger decides whether the policy runs, so it cannot read other resources.
 
 The filters of one source are applied together: an object has to match all of them to be injected.
 

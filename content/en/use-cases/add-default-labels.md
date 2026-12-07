@@ -22,11 +22,12 @@ metadata:
   name: default-namespace-labels
 spec:
   priority: 10
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
-      operations: [CREATE]
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
+        operations: [CREATE]
   patch:
     type: jsonmerge
     engine: plain
@@ -47,12 +48,13 @@ kind: ClusterMutationPolicy
 metadata:
   name: default-namespace-labels-cel
 spec:
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
-      operations:
-        - CREATE
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
+        operations:
+          - CREATE
 
   patch:
     type: jsonmerge # JsonPatch | JsonMerge | StrategicMerge
@@ -73,12 +75,13 @@ kind: ClusterMutationPolicy
 metadata:
   name: default-namespace-labels-strategic
 spec:
-  interceptedResources:
-    - group: ""
-      version: v1
-      resource: namespaces
-      operations:
-        - CREATE
+  triggers:
+    resources:
+      - group: ""
+        version: v1
+        resource: namespaces
+        operations:
+          - CREATE
 
   patch:
     type: strategicmerge # JsonPatch | JsonMerge | StrategicMerge

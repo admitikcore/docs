@@ -28,13 +28,14 @@ metadata:
 spec:
   failureAction: Permissive
 
-  interceptedResources:
-    - group: gateway.networking.k8s.io
-      version: v1
-      resource: httproutes
-      operations:
-        - CREATE
-        - UPDATE
+  triggers:
+    resources:
+      - group: gateway.networking.k8s.io
+        version: v1
+        resource: httproutes
+        operations:
+          - CREATE
+          - UPDATE
 
   sources:
     - group: gateway.networking.k8s.io
