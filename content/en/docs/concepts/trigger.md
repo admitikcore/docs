@@ -44,6 +44,8 @@ searches: an object that matches either one wakes the policy up.
 
 Filters select objects by their metadata. They take plain values, never expressions: what needs the
 object or another resource to be resolved belongs to [conditions](/docs/concepts/sources-and-conditions/#conditions).
+A `{{cel: ...}}` placeholder in a trigger is an error, not a filter that never matches. Sources keep
+theirs, because there the object that woke the policy is already in hand.
 
 ```yaml
 filters:
