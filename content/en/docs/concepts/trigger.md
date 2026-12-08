@@ -63,7 +63,14 @@ filters:
 | `metadata.matchAnnotations` | Every annotation is present with its value |
 
 `matchList` wins over `matchRegex` in the same block. `negative` inverts the result of the
-expression, and it is `false` when left out.
+expression, and it is `false` when left out:
+
+```yaml
+name:
+  matchRegex:
+    expression: "^kube-"
+    negative: true
+```
 
 The filters of one trigger are applied together: an object has to pass all of them.
 
