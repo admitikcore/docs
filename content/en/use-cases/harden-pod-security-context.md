@@ -57,23 +57,22 @@ metadata:
 spec:
   priority: 10
   triggers:
-    resources:
-      - group: apps
-        version: v1
-        resource: deployments
-        operations: [CREATE, UPDATE]
-      - group: apps
-        version: v1
-        resource: statefulsets
-        operations: [CREATE, UPDATE]
-      - group: apps
-        version: v1
-        resource: daemonsets
-        operations: [CREATE, UPDATE]
-      - group: batch
-        version: v1
-        resource: jobs
-        operations: [CREATE, UPDATE]
+    - group: apps
+      version: v1
+      resource: deployments
+      operations: [CREATE, UPDATE]
+    - group: apps
+      version: v1
+      resource: statefulsets
+      operations: [CREATE, UPDATE]
+    - group: apps
+      version: v1
+      resource: daemonsets
+      operations: [CREATE, UPDATE]
+    - group: batch
+      version: v1
+      resource: jobs
+      operations: [CREATE, UPDATE]
   patch:
     type: strategicmerge
     engine: starlark
@@ -110,11 +109,10 @@ metadata:
 spec:
   priority: 20
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: pods
-        operations: [CREATE, UPDATE]
+    - group: ""
+      version: v1
+      resource: pods
+      operations: [CREATE, UPDATE]
   patch:
     type: strategicmerge
     engine: starlark
@@ -216,11 +214,10 @@ metadata:
 spec:
   failureAction: Enforce
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: pods
-        operations: [CREATE, UPDATE]
+    - group: ""
+      version: v1
+      resource: pods
+      operations: [CREATE, UPDATE]
   conditions:
     - name: security-context
       engine: starlark
@@ -306,11 +303,10 @@ metadata:
 spec:
   failureAction: Permissive
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: pods
-        operations: [CREATE, UPDATE]
+    - group: ""
+      version: v1
+      resource: pods
+      operations: [CREATE, UPDATE]
   sources:
     - group: ""
       version: v1

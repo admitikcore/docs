@@ -24,12 +24,11 @@ metadata:
   name: namespace-configmaps-count
 spec:
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
-        operations:
-          - CREATE
+    - group: ""
+      version: v1
+      resource: namespaces
+      operations:
+        - CREATE
 
   sources:
     - group: ""

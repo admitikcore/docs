@@ -5,23 +5,20 @@ weight: 10
 description: Which resources make a policy run, and on which events.
 ---
 
-Every policy declares what wakes it up in `triggers`:
+Every policy declares what wakes it up in `triggers`, a list of resource types:
 
 ```yaml
 triggers:
-  resources:
-    - group: apps
-      version: v1
-      resource: deployments
-      operations: [CREATE, UPDATE]
-      filters:
-        namespace:
-          matchList: [production]
+  - group: apps
+    version: v1
+    resource: deployments
+    operations: [CREATE, UPDATE]
+    filters:
+      namespace:
+        matchList: [production]
 ```
 
 A policy reads the same block whatever it does: validating, mutating or generating.
-
-## Resource triggers
 
 | Field | Meaning |
 | --- | --- |

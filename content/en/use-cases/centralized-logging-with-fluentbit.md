@@ -72,22 +72,21 @@ spec:
   overwriteExisting: true
 
   triggers:
-    resources:
-      - group: apps
-        version: v1
-        resource: deployments
-      - group: apps
-        version: v1
-        resource: daemonsets
-      - group: apps
-        version: v1
-        resource: statefulsets
-      - group: batch
-        version: v1
-        resource: cronjobs
-      - group: argoproj.io
-        version: v1alpha1
-        resource: rollouts
+    - group: apps
+      version: v1
+      resource: deployments
+    - group: apps
+      version: v1
+      resource: daemonsets
+    - group: apps
+      version: v1
+      resource: statefulsets
+    - group: batch
+      version: v1
+      resource: cronjobs
+    - group: argoproj.io
+      version: v1alpha1
+      resource: rollouts
 
   sources: []
 
@@ -206,31 +205,30 @@ spec:
 
   # Resources to be intercepted before reaching the cluster
   triggers:
-    resources:
-      - group: apps
-        version: v1
-        resource: deployments
-        operations:
-          - CREATE
-          - UPDATE
-      - group: apps
-        version: v1
-        resource: daemonsets
-        operations:
-          - CREATE
-          - UPDATE
-      - group: apps
-        version: v1
-        resource: statefulsets
-        operations:
-          - CREATE
-          - UPDATE
-      - group: argoproj.io
-        version: v1alpha1
-        resource: rollouts
-        operations:
-          - CREATE
-          - UPDATE
+    - group: apps
+      version: v1
+      resource: deployments
+      operations:
+        - CREATE
+        - UPDATE
+    - group: apps
+      version: v1
+      resource: daemonsets
+      operations:
+        - CREATE
+        - UPDATE
+    - group: apps
+      version: v1
+      resource: statefulsets
+      operations:
+        - CREATE
+        - UPDATE
+    - group: argoproj.io
+      version: v1alpha1
+      resource: rollouts
+      operations:
+        - CREATE
+        - UPDATE
 
   # Other resources to be retrieved for conditions templates.
   # They will be included under .sources scope in the template
@@ -306,13 +304,12 @@ spec:
 
   # Resources to be intercepted before reaching the cluster
   triggers:
-    resources:
-      - group: batch
-        version: v1
-        resource: cronjobs
-        operations:
-          - CREATE
-          - UPDATE
+    - group: batch
+      version: v1
+      resource: cronjobs
+      operations:
+        - CREATE
+        - UPDATE
 
   # Other resources to be retrieved for conditions templates.
   # They will be included under .sources scope in the template
@@ -400,12 +397,11 @@ spec:
 
   # Resources to be intercepted before reaching the cluster
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: pods
-        operations:
-          - CREATE
+    - group: ""
+      version: v1
+      resource: pods
+      operations:
+        - CREATE
 
   # Other resources to be retrieved for conditions templates
   sources: []

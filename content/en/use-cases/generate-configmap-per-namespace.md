@@ -26,10 +26,9 @@ spec:
   overwriteExisting: true
   deletionPolicy: Delete
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
+    - group: ""
+      version: v1
+      resource: namespaces
   conditions:
     - name: skip-system-namespaces
       engine: cel
@@ -63,10 +62,9 @@ spec:
   overwriteExisting: true
 
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
+    - group: ""
+      version: v1
+      resource: namespaces
 
   conditions:
     - name: first-condition
@@ -102,10 +100,9 @@ spec:
   overwriteExisting: true
 
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
+    - group: ""
+      version: v1
+      resource: namespaces
 
   sources:
     - group: ""

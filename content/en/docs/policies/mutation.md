@@ -16,11 +16,10 @@ metadata:
 spec:
   priority: 10
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
-        operations: [CREATE]
+    - group: ""
+      version: v1
+      resource: namespaces
+      operations: [CREATE]
   patch:
     type: jsonmerge
     engine: plain

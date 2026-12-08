@@ -18,10 +18,9 @@ spec:
   deletionPolicy: Delete
   pruneOrphans: true
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
+    - group: ""
+      version: v1
+      resource: namespaces
   conditions:
     - name: skip-system
       engine: cel

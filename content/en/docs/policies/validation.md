@@ -16,11 +16,10 @@ metadata:
 spec:
   failureAction: Enforce
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
-        operations: [CREATE, UPDATE]
+    - group: ""
+      version: v1
+      resource: namespaces
+      operations: [CREATE, UPDATE]
   conditions:
     - name: has-team
       engine: cel

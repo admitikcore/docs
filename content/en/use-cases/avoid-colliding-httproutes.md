@@ -29,13 +29,12 @@ spec:
   failureAction: Permissive
 
   triggers:
-    resources:
-      - group: gateway.networking.k8s.io
-        version: v1
-        resource: httproutes
-        operations:
-          - CREATE
-          - UPDATE
+    - group: gateway.networking.k8s.io
+      version: v1
+      resource: httproutes
+      operations:
+        - CREATE
+        - UPDATE
 
   sources:
     - group: gateway.networking.k8s.io

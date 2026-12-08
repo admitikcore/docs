@@ -44,12 +44,11 @@ metadata:
 spec:
   failureAction: Enforce
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: configmaps
-        operations: [CREATE]
-        namespace: default
+    - group: ""
+      version: v1
+      resource: configmaps
+      operations: [CREATE]
+      namespace: default
   conditions:
     - name: always
       engine: plain

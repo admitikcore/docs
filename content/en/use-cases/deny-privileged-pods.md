@@ -25,11 +25,10 @@ metadata:
 spec:
   failureAction: Enforce
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: pods
-        operations: [CREATE, UPDATE]
+    - group: ""
+      version: v1
+      resource: pods
+      operations: [CREATE, UPDATE]
   conditions:
     - name: not-privileged
       engine: cel

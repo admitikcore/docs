@@ -29,12 +29,11 @@ metadata:
   name: namespace-annotations-create
 spec:
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
-        operations:
-          - CREATE
+    - group: ""
+      version: v1
+      resource: namespaces
+      operations:
+        - CREATE
 
   conditions:
     - name: ensure-annotations-missing
@@ -63,12 +62,11 @@ metadata:
   name: namespace-annotations-add
 spec:
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
-        operations:
-          - CREATE
+    - group: ""
+      version: v1
+      resource: namespaces
+      operations:
+        - CREATE
 
   conditions:
     - name: ensure-annotations-exist
@@ -98,13 +96,12 @@ metadata:
   name: namespace-annotations-starlark
 spec:
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
-        operations:
-          - CREATE
-          - UPDATE
+    - group: ""
+      version: v1
+      resource: namespaces
+      operations:
+        - CREATE
+        - UPDATE
 
   conditions:
     - name: first-condition

@@ -30,11 +30,10 @@ metadata:
 spec:
   priority: 20
   triggers:
-    resources:
-      - group: apps
-        version: v1
-        resource: deployments
-        operations: [CREATE, UPDATE]
+    - group: apps
+      version: v1
+      resource: deployments
+      operations: [CREATE, UPDATE]
   sources:
     - group: ""
       version: v1

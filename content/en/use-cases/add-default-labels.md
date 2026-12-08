@@ -23,11 +23,10 @@ metadata:
 spec:
   priority: 10
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
-        operations: [CREATE]
+    - group: ""
+      version: v1
+      resource: namespaces
+      operations: [CREATE]
   patch:
     type: jsonmerge
     engine: plain
@@ -49,12 +48,11 @@ metadata:
   name: default-namespace-labels-cel
 spec:
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
-        operations:
-          - CREATE
+    - group: ""
+      version: v1
+      resource: namespaces
+      operations:
+        - CREATE
 
   patch:
     type: jsonmerge # JsonPatch | JsonMerge | StrategicMerge
@@ -76,12 +74,11 @@ metadata:
   name: default-namespace-labels-strategic
 spec:
   triggers:
-    resources:
-      - group: ""
-        version: v1
-        resource: namespaces
-        operations:
-          - CREATE
+    - group: ""
+      version: v1
+      resource: namespaces
+      operations:
+        - CREATE
 
   patch:
     type: strategicmerge # JsonPatch | JsonMerge | StrategicMerge
