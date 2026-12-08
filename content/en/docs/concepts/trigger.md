@@ -72,14 +72,3 @@ The filters of one trigger are applied together: an object has to pass all of th
 
 A `{{cel: ...}}` placeholder is rejected. What needs the object or another resource belongs to
 [conditions](/docs/concepts/sources-and-conditions/#conditions).
-
-## Where the filters apply
-
-Admission policies are checked after the request arrives, so only `operations` narrows what the API
-server sends. `name`, `namespace` and metadata do not reduce requests.
-
-A background policy narrows its watch with three of them: `namespace.matchList` with one namespace,
-`name.matchList` with one name, and `metadata.matchLabels`. The rest are checked after the informer.
-
-A watch over a resource type that does not exist in the cluster retries forever and writes to the
-log of the controller. Leave out what you do not have.
