@@ -33,9 +33,8 @@ entries with the same `group`, `version` and `resource` and different filters.
 
 ## operations
 
-Validation and mutation policies require it, and the API server only sends the operations they
-declare. Generation policies can leave it out: `CREATE` and `UPDATE` wake them up, and `DELETE` is
-rejected.
+Required in validation and mutation policies. Optional in the ones that run in the background:
+without it, `CREATE` and `UPDATE` wake the policy up. `DELETE` is not accepted.
 
 ## filters
 
@@ -62,8 +61,11 @@ filters:
 | `metadata.matchLabels` | Every label is present with its value |
 | `metadata.matchAnnotations` | Every annotation is present with its value |
 
-`matchList` wins over `matchRegex` in the same block. `negative` inverts the result of the
-expression, and it is `false` when left out:
+A block takes a list of values or an expression. The list is the more specific of the two, so when
+both are present it wins.
+
+A regular expression cannot say the opposite of a pattern, so `negative` inverts the match. It is
+`false` when left out:
 
 ```yaml
 name:
