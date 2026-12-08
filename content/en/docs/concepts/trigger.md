@@ -33,8 +33,10 @@ entries with the same `group`, `version` and `resource` and different filters.
 
 ## operations
 
-Required in validation and mutation policies. Optional in the ones that run in the background:
-without it, `CREATE` and `UPDATE` wake the policy up. `DELETE` is not accepted.
+`operations` is required in validation and mutation policies.
+
+In background policies it is optional and defaults to `CREATE` and `UPDATE`. Declaring only one of
+them narrows the trigger.
 
 ## filters
 
@@ -61,11 +63,10 @@ filters:
 | `metadata.matchLabels` | Every label is present with its value |
 | `metadata.matchAnnotations` | Every annotation is present with its value |
 
-A block takes a list of values or an expression. The list is the more specific of the two, so when
-both are present it wins.
+A block takes `matchList` or `matchRegex`; the list wins when both are present.
 
-A regular expression cannot say the opposite of a pattern, so `negative` inverts the match. It is
-`false` when left out:
+Go regular expressions cannot negate a match, so `negative` inverts the result. It is `false` when
+left out:
 
 ```yaml
 name:
