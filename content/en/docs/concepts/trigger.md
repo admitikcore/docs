@@ -72,4 +72,5 @@ The filters of one trigger are applied together: an object has to pass all of th
 
 Triggers take no templating engines. This stage decides whether a policy runs, and it has to answer
 the same for the same object every time, so the values are literal. What needs the object or another
-resource belongs to [conditions](/docs/concepts/sources-and-conditions/#conditions).
+resource belongs to [sources](/docs/concepts/sources-and-conditions/#sources) or
+[conditions](/docs/concepts/sources-and-conditions/#conditions).
