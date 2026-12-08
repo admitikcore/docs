@@ -46,8 +46,7 @@ sources:
 - `matchRegex` takes `expression` and `negative`. `negative` is `false` when left out. Both are
   available for `namespace` and for `name`.
 - `matchLabels` and `matchAnnotations` take exact key and value pairs.
-- The filters of a [trigger](/docs/concepts/trigger/#filters) use the same fields with plain values:
-  a trigger decides whether the policy runs, so it cannot read other resources.
+- The filters of a [trigger](/docs/concepts/trigger/#filters) use the same fields, with plain values.
 
 The filters of one source are applied together: an object has to match all of them to be injected.
 

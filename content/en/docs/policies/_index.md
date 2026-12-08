@@ -10,12 +10,9 @@ description: The kinds of policy, the engines they can use, and the pieces they 
 | `ClusterValidationPolicy` | Accepts or rejects an object | Admission, before the object is stored |
 | `ClusterMutationPolicy` | Patches an object | Admission, before the object is stored |
 | `ClusterGenerationPolicy` | Creates objects | Background, after something is watched |
-| `ClusterDeletionPolicy` | Deletes objects | Background, after something is watched or on a schedule |
 
 The first two answer the API server. The third runs in the background, on the leader. That difference
 decides what each one can do, and it is the reason they are separate kinds.
-
-`ClusterDeletionPolicy` is not here yet.
 
 ## Before writing one
 
