@@ -52,7 +52,7 @@ if upcoming:
         f'  [[params.versions]]\n'
         f'    version = "v{upcoming}"\n'
         f'    url = "https://admitik.dev/"\n'
-        f'    githubbranch = "master"\n'
+        f'    githubbranch = "main"\n'
         f'\n'
     )
     text = text.replace(block, fresh + archived, 1)
