@@ -15,7 +15,7 @@ metadata:
   name: add-team-owner
 spec:
   priority: 10
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces

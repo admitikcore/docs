@@ -43,7 +43,7 @@ metadata:
   name: no-configmaps-in-default
 spec:
   failureAction: Enforce
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: configmaps

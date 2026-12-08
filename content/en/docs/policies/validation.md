@@ -15,7 +15,7 @@ metadata:
   name: require-team-label
 spec:
   failureAction: Enforce
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces

@@ -71,7 +71,7 @@ spec:
 
   overwriteExisting: true
 
-  watchedResources:
+  triggers:
     - group: apps
       version: v1
       resource: deployments
@@ -204,7 +204,7 @@ metadata:
 spec:
 
   # Resources to be intercepted before reaching the cluster
-  interceptedResources:
+  triggers:
     - group: apps
       version: v1
       resource: deployments
@@ -303,7 +303,7 @@ metadata:
 spec:
 
   # Resources to be intercepted before reaching the cluster
-  interceptedResources:
+  triggers:
     - group: batch
       version: v1
       resource: cronjobs
@@ -396,7 +396,7 @@ metadata:
 spec:
 
   # Resources to be intercepted before reaching the cluster
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: pods
@@ -509,5 +509,5 @@ spec:
   every capability dropped. Its resources default to `50m` of CPU and `50Mi` of memory, and the
   workload can change them with `admitik.policy.v1/loggingSidecarResources`.
 - The generation policy also watches `rollouts.argoproj.io`. Without Argo Rollouts installed that
-  watch retries forever and fills the log of the reflector. Drop it from `watchedResources` if you do
+  watch retries forever and fills the log of the reflector. Drop it from `triggers.resources` if you do
   not use it.

@@ -24,7 +24,7 @@ metadata:
   name: deny-privileged-pods
 spec:
   failureAction: Enforce
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: pods

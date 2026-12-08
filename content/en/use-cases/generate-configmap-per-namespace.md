@@ -25,7 +25,7 @@ metadata:
 spec:
   overwriteExisting: true
   deletionPolicy: Delete
-  watchedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces
@@ -61,7 +61,7 @@ metadata:
 spec:
   overwriteExisting: true
 
-  watchedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces
@@ -99,7 +99,7 @@ metadata:
 spec:
   overwriteExisting: true
 
-  watchedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces

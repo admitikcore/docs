@@ -5,81 +5,78 @@ weight: 10
 description: Which resources make a policy run, and on which events.
 ---
 
-Every policy declares what it watches.
-
-- **Admission policies** use `interceptedResources`. Admitik tells Kubernetes which requests to send it
-  while an object is being stored, and it builds that from this list: the policy sees nothing it did
-  not ask for.
-- **Background policies** use `watchedResources`, and each entry is one resource type to follow.
-
-## Intercepted resources
+Every policy declares what wakes it up in `triggers`, a list of resource types:
 
 ```yaml
-interceptedResources:
+triggers:
   - group: apps
     version: v1
     resource: deployments
     operations: [CREATE, UPDATE]
-    namespace: production   # optional
-    name: web               # optional
+    filters:
+      namespace:
+        matchList: [production]
 ```
+
+A policy reads the same block whatever it does: validating, mutating or generating.
 
 | Field | Meaning |
 | --- | --- |
 | `group` | The API group. Empty means the core group |
 | `version` | The version, such as `v1` |
 | `resource` | The plural name, such as `deployments` |
-| `operations` | Any of `CREATE`, `UPDATE`, `DELETE` |
-| `namespace` | Only the objects in this namespace. Empty means all of them |
-| `name` | Only the object with this name. Empty means all of them |
+| `operations` | Any of `CREATE`, `UPDATE`, `DELETE`, `CONNECT`, or `*` |
+| `filters` | Which objects of the type reach the policy |
 
-`namespace` must be empty for cluster scoped resources. Leaving it out of the manifest and leaving it
-empty are the same thing.
+A policy can list as many as it needs. An object that matches any of them wakes it up, including two
+entries with the same `group`, `version` and `resource` and different filters.
 
-## Watched resources
+## operations
 
-```yaml
-watchedResources:
-  - group: ""
-    version: v1
-    resource: namespaces
-    name: team-a        # optional
-    namespace: ""       # optional
-```
+`operations` is required in validation and mutation policies.
 
-Same fields, minus `operations`: the background path reacts to what appears and what changes, not to
-deletions of the objects it watches.
+In background policies it is optional and defaults to `CREATE` and `UPDATE`. Declaring only one of
+them narrows the trigger.
 
-## Several entries
+## filters
 
-A policy can list as many as it needs. They share the policy, the sources and the conditions:
+Filters select objects by their metadata.
 
 ```yaml
-interceptedResources:
-  - group: apps
-    version: v1
-    resource: deployments
-    operations: [CREATE, UPDATE]
-  - group: apps
-    version: v1
-    resource: statefulsets
-    operations: [CREATE, UPDATE]
+filters:
+  namespace:
+    matchList: ["production", "staging"]
+  name:
+    matchRegex:
+      expression: "^web-"
+  metadata:
+    matchLabels:
+      team: core
 ```
 
-## What it costs
+| Filter | Meaning |
+| --- | --- |
+| `namespace.matchList` | The namespace is one of these |
+| `namespace.matchRegex` | The namespace matches the expression |
+| `name.matchList` | The name is one of these |
+| `name.matchRegex` | The name matches the expression |
+| `metadata.matchLabels` | Every label is present with its value |
+| `metadata.matchAnnotations` | Every annotation is present with its value |
 
-**Admission costs requests.** Each `interceptedResources` entry becomes one rule that tells Kubernetes
-which requests to send to Admitik before storing the object. Every matching request is evaluated, so
-each entry adds work to the cluster. Setting `name` or `namespace` on the entry removes requests from
-that rule: the objects outside stay out of the policy.
+A block takes `matchList` or `matchRegex`; the list wins when both are present.
 
-**Background costs memory.** To notice that an object appeared or changed, Admitik keeps a copy of the
-whole resource type in memory, updated with every change. A watch over `pods` in a large cluster holds
-every pod, in every replica. Two policies watching the same resource type share one copy.
+Go regular expressions cannot negate a match, so `negative` inverts the result. It is `false` when
+left out:
 
-Setting `namespace` limits the copy to that namespace, and `name` limits it to that object. What a
-[source filter](/docs/concepts/sources-and-conditions/#filters) does is different: the copy is the
-same, and the filter only reduces what each evaluation receives.
+```yaml
+name:
+  matchRegex:
+    expression: "^kube-"
+    negative: true
+```
 
-A watch over a resource type that does not exist in the cluster retries forever and writes to the log
-of the controller. Leave out what you do not have.
+The filters of one trigger are applied together: an object has to pass all of them.
+
+Triggers take no templating engines. This stage decides whether a policy runs, and it has to answer
+the same for the same object every time, so the values are literal. What needs the object or another
+resource belongs to [sources and conditions](/docs/concepts/sources-and-conditions/).

@@ -22,7 +22,7 @@ metadata:
   name: default-namespace-labels
 spec:
   priority: 10
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces
@@ -47,7 +47,7 @@ kind: ClusterMutationPolicy
 metadata:
   name: default-namespace-labels-cel
 spec:
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces
@@ -73,7 +73,7 @@ kind: ClusterMutationPolicy
 metadata:
   name: default-namespace-labels-strategic
 spec:
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces

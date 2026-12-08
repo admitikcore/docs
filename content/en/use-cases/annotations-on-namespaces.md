@@ -28,7 +28,7 @@ kind: ClusterMutationPolicy
 metadata:
   name: namespace-annotations-create
 spec:
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces
@@ -61,7 +61,7 @@ kind: ClusterMutationPolicy
 metadata:
   name: namespace-annotations-add
 spec:
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces
@@ -95,7 +95,7 @@ kind: ClusterMutationPolicy
 metadata:
   name: namespace-annotations-starlark
 spec:
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: namespaces

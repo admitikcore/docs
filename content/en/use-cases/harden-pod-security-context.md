@@ -56,7 +56,7 @@ metadata:
   name: harden-pod-templates
 spec:
   priority: 10
-  interceptedResources:
+  triggers:
     - group: apps
       version: v1
       resource: deployments
@@ -108,7 +108,7 @@ metadata:
   name: harden-pods
 spec:
   priority: 20
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: pods
@@ -213,7 +213,7 @@ metadata:
   name: deny-risky-security-context
 spec:
   failureAction: Enforce
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: pods
@@ -302,7 +302,7 @@ metadata:
   name: restricted-namespaces
 spec:
   failureAction: Permissive
-  interceptedResources:
+  triggers:
     - group: ""
       version: v1
       resource: pods

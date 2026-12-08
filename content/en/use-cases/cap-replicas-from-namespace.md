@@ -29,7 +29,7 @@ metadata:
   name: cap-replicas
 spec:
   priority: 20
-  interceptedResources:
+  triggers:
     - group: apps
       version: v1
       resource: deployments
